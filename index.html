@@ -431,14 +431,53 @@
       { id: 'sport', label: 'Foto Sport', count: 10 }
     ];
 
+    const exactExtensions = {
+      'bts-foh': {
+        1: '.jpg.jpg', 2: '.jpg.jpg', 3: '.jpg.jpg', 4: '.jpg.jpg', 5: '.jpg.jpg',
+        6: '.jpg.jpg', 7: '.jpg.jpg', 8: '.jpg.jpg', 9: '.jpg.jpg', 10: '.jpg.jpg'
+      },
+      'bts-live-streaming': {
+        1: '.jpg.jpg', 2: '.jpg.jpg', 3: '.jpg.jpg', 4: '.jpg.jpg', 5: '.jpg.jpg',
+        6: '.jpg.JPG', 7: '.jpg.jpg', 8: '.jpg.jpg', 9: '.jpg.JPG', 10: '.jpg.JPG'
+      },
+      'bts-produksi': {
+        1: '.jpg.JPG', 2: '.jpg.JPG', 3: '.jpg.JPG', 4: '.jpg.JPG', 5: '.jpg.JPG',
+        6: '.jpg.JPG', 7: '.jpg.JPG', 8: '.jpg.JPG', 9: '.jpg.JPG', 10: '.jpg.jpg'
+      },
+      'corporate': {
+        1: '.jpg.jpg', 2: '.jpg.jpg', 3: '.jpg.jpg', 4: '.jpg.jpg', 5: '.jpg.jpg',
+        6: '.jpg.jpg', 7: '.jpg.jpg', 8: '.jpg.jpg', 9: '.jpg.jpg', 10: '.jpg.JPG'
+      },
+      'event': {
+        1: '.jpg.JPG', 2: '.jpg.jpg', 3: '.jpg.jpg', 4: '.jpg.jpg', 5: '.jpg.jpg',
+        6: '.jpg.jpg', 7: '.jpg.jpg', 8: '.jpg.jpg', 9: '.jpg.jpg', 10: '.jpg.JPG'
+      },
+      'outdoor': {
+        1: '.jpg.jpg', 2: '.jpg.jpg', 3: '.jpg.jpg', 4: '.jpg.jpg', 5: '.jpg.JPG',
+        6: '.jpg.jpg', 7: '.jpg.jpg', 8: '.jpg.jpg', 9: '.jpg.JPG', 10: '.jpg.jpg'
+      },
+      'pendidikan': {
+        1: '.jpg.JPG', 2: '.jpg.JPG', 3: '.jpg.JPG', 4: '.jpg.jpg', 5: '.jpg.jpg',
+        6: '.jpg.jpg', 7: '.jpg.jpg', 8: '.jpg.JPG', 9: '.jpg.JPG', 10: '.jpg.JPG'
+      },
+      'sport': {
+        1: '.jpg.jpg', 2: '.jpg.jpg', 3: '.jpg.jpg', 4: '.jpg.jpg', 5: '.jpg.JPG',
+        6: '.jpg.JPG', 7: '.jpg.jpg', 8: '.jpg.jpg', 9: '.jpg.jpg', 10: '.jpg.jpg'
+      }
+    };
+
     const allPhotos = [];
     photoCategories.forEach(cat => {
+      const catMap = exactExtensions[cat.id] || {};
       for (let i = 1; i <= cat.count; i++) {
+        const primaryExt = catMap[i] || '.jpg.jpg';
+        const fallbackExt = primaryExt === '.jpg.JPG' ? '.jpg.jpg' : '.jpg.JPG';
         allPhotos.push({
           catId: cat.id,
           catLabel: cat.label,
           index: i,
-          src: `${cat.id}/${i}.jpg.jpg`,
+          src: `${cat.id}/${i}${primaryExt}`,
+          fallbackSrc: `${cat.id}/${i}${fallbackExt}`,
           caption: `${cat.label} — Dokumentasi #${i}`
         });
       }
@@ -496,9 +535,10 @@
         <button type="button" data-idx="${idx}" class="group relative aspect-square rounded-2xl overflow-hidden bg-slate-200/80 border border-slate-200/90 text-left focus:outline-none focus:ring-2 focus:ring-brand-600">
           <img
             src="${photo.src}"
+            data-fallback="${photo.fallbackSrc}"
             alt="${photo.caption}"
             loading="lazy"
-            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            onerror="if (!this.dataset.triedFallback && this.dataset.fallback) { this.dataset.triedFallback = '1'; this.src = this.dataset.fallback; } else { this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); }"
             class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
           />
           <div class="hidden absolute inset-0 flex items-center justify-center p-3 text-center bg-slate-200 text-brand-700 font-extrabold text-sm sm:text-base">
