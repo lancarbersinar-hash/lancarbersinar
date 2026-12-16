@@ -290,7 +290,7 @@
       <div class="max-w-2xl mx-auto text-center">
         <p class="text-xs font-bold uppercase tracking-widest text-brand-600">Katalog Karya Video</p>
         <h2 class="mt-1.5 text-2xl sm:text-4xl font-extrabold text-slate-900">Video Showcase</h2>
-        <p class="mt-3 text-sm sm:text-base text-slate-600">Pilih kategori untuk menelusuri 25 proyek video dan siaran langsung yang telah kami kerjakan.</p>
+        <p class="mt-3 text-sm sm:text-base text-slate-600">Pilih kategori untuk menelusuri 64 proyek video dan siaran langsung yang telah kami kerjakan.</p>
       </div>
 
       <!-- Filter Video Tabs -->
@@ -474,79 +474,86 @@
 
   <script>
     // ==========================================
-    // 1. DATA VIDEO SHOWCASE (25 VIDEO SESUAI DAFTAR FINAL)
+    // 1. DATA VIDEO SHOWCASE (64 VIDEO SESUAI DAFTAR TERBARU)
     // ==========================================
     const videoCategories = [
       { id: 'semua', label: 'Semua Video' },
-      { id: 'compro', label: 'Company Profile' },
-      { id: 'podcast', label: 'Podcast' },
+      { id: 'profil', label: 'Video Profil' },
       { id: 'event', label: 'Video Event' },
-      { id: 'webseries', label: 'Web Series' },
-      { id: 'livestream', label: 'Live Streaming' }
+      { id: 'pendidikan', label: 'Event Sekolah/Pendidikan' },
+      { id: 'webseries', label: 'Web Series & Film' },
+      { id: 'livestream', label: 'Live Streaming' },
+      { id: 'iklan', label: 'Iklan & Campaign' },
+      { id: 'podcast', label: 'Podcast' },
+      { id: 'videoklip', label: 'Video Klip' },
+      { id: 'wedding', label: 'Wedding' }
     ];
 
     const videos = [
-      // COMPANY PROFILE (6)
       {
         id: 'Eff6beesd8o',
         url: 'https://youtu.be/Eff6beesd8o',
-        cat: 'compro',
-        catLabel: 'Company Profile',
+        cat: 'profil',
+        catLabel: 'Video Profil',
         title: 'Hymne LHI',
         desc: 'Video klip dan visual profil resmi Hymne Sekolah Islam Terpadu LHI.'
       },
       {
+        id: 'v5Jlg7iqewk',
+        url: 'https://youtu.be/v5Jlg7iqewk?si=kv7zItpiXIZrbleC',
+        cat: 'profil',
+        catLabel: 'Video Profil',
+        title: 'Profile Program Studi Ekonomi UNY',
+        desc: 'Video profil akademik, fasilitas, dan keunggulan Program Studi Ekonomi Universitas Negeri Yogyakarta.'
+      },
+      {
         id: 'nSn6YG8RWFM',
         url: 'https://youtu.be/nSn6YG8RWFM',
-        cat: 'compro',
-        catLabel: 'Company Profile',
+        cat: 'profil',
+        catLabel: 'Video Profil',
         title: 'Profil Perpustakaan Daar El-Hikmah',
         desc: 'Video profil fasilitas literasi, koleksi buku, dan layanan Perpustakaan Daar El-Hikmah.'
       },
       {
         id: 'NrVADqnEzno',
         url: 'https://youtu.be/NrVADqnEzno',
-        cat: 'compro',
-        catLabel: 'Company Profile',
+        cat: 'profil',
+        catLabel: 'Video Profil',
         title: 'Company Profile SDIT Luqman Al-Hakim',
         desc: 'Profil kelembagaan SDIT Luqman Al-Hakim yang menampilkan lingkungan belajar dan program unggulan.'
       },
       {
         id: 'mY9PvQpZJqQ',
         url: 'https://youtu.be/mY9PvQpZJqQ',
-        cat: 'compro',
-        catLabel: 'Company Profile',
+        cat: 'profil',
+        catLabel: 'Video Profil',
         title: 'Polbangtan YOMA - Persembahan Angkatan',
         desc: 'Video persembahan angkatan Politeknik Pembangunan Pertanian Yogyakarta-Magelang (Polbangtan YOMA).'
       },
       {
         id: '9Lq9ryMKibk',
         url: 'https://youtu.be/9Lq9ryMKibk',
-        cat: 'compro',
-        catLabel: 'Company Profile',
+        cat: 'profil',
+        catLabel: 'Video Profil',
         title: 'Disnakertrans Sleman - Program Transmigrasi',
         desc: 'Video profil dan sosialisasi Program Transmigrasi Dinas Tenaga Kerja dan Transmigrasi Kabupaten Sleman.'
       },
       {
         id: 'gVK-_irhAmQ',
         url: 'https://youtu.be/gVK-_irhAmQ',
-        cat: 'compro',
-        catLabel: 'Company Profile',
+        cat: 'profil',
+        catLabel: 'Video Profil',
         title: 'Kedokteran UMY - Persembahan Angkatan',
         desc: 'Video dokumenter dan persembahan angkatan Fakultas Kedokteran Universitas Muhammadiyah Yogyakarta.'
       },
-
-      // PODCAST (1)
       {
-        id: 'itSQoNEp7f4',
-        url: 'https://youtu.be/itSQoNEp7f4',
-        cat: 'podcast',
-        catLabel: 'Podcast',
-        title: 'Podcast Out of Stage',
-        desc: 'Produksi bincang santai multi-kamera dengan pencahayaan studio dan tata suara jernih.'
+        id: 'Ct4g_Ik17Rc',
+        url: 'https://youtu.be/Ct4g_Ik17Rc',
+        cat: 'event',
+        catLabel: 'Video Event',
+        title: 'Depok Expo 2025',
+        desc: 'Dokumentasi kemeriahan pameran dan rangkaian kegiatan Depok Expo 2025.'
       },
-
-      // VIDEO EVENT (3)
       {
         id: 'EOUWmdjp9gw',
         url: 'https://youtu.be/EOUWmdjp9gw',
@@ -554,6 +561,14 @@
         catLabel: 'Video Event',
         title: 'Opening Basecamp Jadikan Satu Temanggung - LDP',
         desc: 'Dokumentasi dan highlight acara pembukaan Basecamp Jadikan Satu Temanggung bersama LDP.'
+      },
+      {
+        id: 'AgJKh2VpoYA',
+        url: 'https://youtu.be/AgJKh2VpoYA',
+        cat: 'event',
+        catLabel: 'Video Event',
+        title: 'PT Graha Bara Lestari',
+        desc: 'Liputan kegiatan korporasi dan dokumentasi acara PT Graha Bara Lestari.'
       },
       {
         id: 'daVmN-1X_lM',
@@ -571,21 +586,115 @@
         title: 'Behind The Scene - SAMUHITA',
         desc: 'Cuplikan proses kerja kreatif di balik layar produksi proyek SAMUHITA.'
       },
-
-      // WEB SERIES (4)
+      {
+        id: 'KoMrQzDt2PI',
+        url: 'https://youtu.be/KoMrQzDt2PI',
+        cat: 'event',
+        catLabel: 'Video Event',
+        title: 'Shell - Kick Of CAP 2025',
+        desc: 'Dokumentasi resmi kegiatan Kick Off CAP 2025 bersama Shell.'
+      },
+      {
+        id: '422pkCjOx3U',
+        url: 'https://youtu.be/422pkCjOx3U',
+        cat: 'pendidikan',
+        catLabel: 'Event Sekolah/Pendidikan',
+        title: 'Khataman TPQ Baiturrahman',
+        desc: 'Dokumentasi momen khidmat khataman santri TPQ Baiturrahman.'
+      },
+      {
+        id: 'WsAmZjQoSkc',
+        url: 'https://youtu.be/WsAmZjQoSkc',
+        cat: 'pendidikan',
+        catLabel: 'Event Sekolah/Pendidikan',
+        title: 'Khataman SD Al Islam',
+        desc: 'Liputan acara khataman Al-Qur\'an siswa-siswi SD Al Islam.'
+      },
+      {
+        id: 'k2Sm8ABzyco',
+        url: 'https://youtu.be/k2Sm8ABzyco',
+        cat: 'pendidikan',
+        catLabel: 'Event Sekolah/Pendidikan',
+        title: 'Syar’i Street Style',
+        desc: 'Dokumentasi peragaan busana dan kreativitas siswa dalam acara Syar’i Street Style.'
+      },
+      {
+        id: '-OMyhXObp4w',
+        url: 'https://youtu.be/-OMyhXObp4w',
+        cat: 'pendidikan',
+        catLabel: 'Event Sekolah/Pendidikan',
+        title: 'Festival Film LHI',
+        desc: 'Dokumentasi apresiasi karya sinema pelajar dalam ajang Festival Film LHI.'
+      },
+      {
+        id: 'TQ7SupwP-zg',
+        url: 'https://youtu.be/TQ7SupwP-zg',
+        cat: 'pendidikan',
+        catLabel: 'Event Sekolah/Pendidikan',
+        title: 'Bazaar Kewirausahaan SMPIT LHI',
+        desc: 'Liputan praktik kewirausahaan dan bazar kreatif siswa SMPIT LHI.'
+      },
+      {
+        id: 'eAyKk0RbVEg',
+        url: 'https://youtu.be/eAyKk0RbVEg',
+        cat: 'pendidikan',
+        catLabel: 'Event Sekolah/Pendidikan',
+        title: 'Akhirussanah Angkatan 13 SDIT LHI',
+        desc: 'Dokumentasi prosesi pelepasan dan akhirussanah Angkatan 13 SDIT LHI.'
+      },
+      {
+        id: 'Qnt7gFgO62Y',
+        url: 'https://youtu.be/Qnt7gFgO62Y',
+        cat: 'pendidikan',
+        catLabel: 'Event Sekolah/Pendidikan',
+        title: 'Akhirussanah TPAIT LHI 2026',
+        desc: 'Liputan momen kelulusan dan pentas akhirussanah TPAIT LHI tahun 2026.'
+      },
+      {
+        id: 'ZlusF1udC9c',
+        url: 'https://youtu.be/ZlusF1udC9c',
+        cat: 'pendidikan',
+        catLabel: 'Event Sekolah/Pendidikan',
+        title: 'Khotmul Quran SDIT LHI 2025',
+        desc: 'Dokumentasi acara Khotmul Qur\'an siswa SDIT LHI tahun 2025.'
+      },
+      {
+        id: 'ow9P2GobZdk',
+        url: 'https://youtu.be/ow9P2GobZdk',
+        cat: 'pendidikan',
+        catLabel: 'Event Sekolah/Pendidikan',
+        title: 'Khotmul Quran SDIT LHI 2026',
+        desc: 'Dokumentasi acara Khotmul Qur\'an siswa SDIT LHI tahun 2026.'
+      },
+      {
+        id: 'Z3hn9s-bgu8',
+        url: 'https://youtu.be/Z3hn9s-bgu8',
+        cat: 'webseries',
+        catLabel: 'Web Series & Film',
+        title: 'Bulupayung The Movie',
+        desc: 'Produksi film fiksi bertajuk Bulupayung The Movie.'
+      },
+      {
+        id: 'kMXvtHFqzKE',
+        url: 'https://youtu.be/kMXvtHFqzKE',
+        cat: 'webseries',
+        catLabel: 'Web Series & Film',
+        title: 'Bulupayung The Movie 2',
+        desc: 'Sekuel lanjutan cerita film Bulupayung The Movie 2.'
+      },
       {
         id: 'jYogyuADhss',
         url: 'https://youtu.be/jYogyuADhss',
         cat: 'webseries',
-        catLabel: 'Web Series',
+        catLabel: 'Web Series & Film',
         title: 'Keluarga Pak Soleh Eps 1',
-        desc: 'Episode perdana serial drama komedi keluarga ringan dan penuh pesan kehidupan.'
+        desc: 'Episode perdana serial drama komedi keluarga Keluarga Pak Soleh.'
       },
       {
         id: 'oOdliJBN3AY',
         url: 'https://youtu.be/oOdliJBN3AY',
         cat: 'webseries',
-        catLabel: 'Web Series',
+        catLabel: 'Web Series & Film',
         title: 'Keluarga Pak Soleh Eps 2',
         desc: 'Kelanjutan kisah keseharian Keluarga Pak Soleh pada episode kedua.'
       },
@@ -593,7 +702,7 @@
         id: 'Ky1gTGiSLeQ',
         url: 'https://youtu.be/Ky1gTGiSLeQ',
         cat: 'webseries',
-        catLabel: 'Web Series',
+        catLabel: 'Web Series & Film',
         title: 'Keluarga Pak Soleh Eps 3',
         desc: 'Episode ketiga serial Keluarga Pak Soleh dengan konflik hangat dan menghibur.'
       },
@@ -601,12 +710,50 @@
         id: '-vnbRxEksSw',
         url: 'https://youtu.be/-vnbRxEksSw',
         cat: 'webseries',
-        catLabel: 'Web Series',
+        catLabel: 'Web Series & Film',
         title: 'Keluarga Pak Soleh Eps 4',
         desc: 'Episode keempat serial Keluarga Pak Soleh.'
       },
-
-      // LIVE STREAMING (11)
+      {
+        id: 'zCAKByz-oEk',
+        url: 'https://youtu.be/zCAKByz-oEk',
+        cat: 'webseries',
+        catLabel: 'Web Series & Film',
+        title: 'Nafas Surgawi',
+        desc: 'Karya film pendek drama bertema keluarga dan nilai kehidupan berjudul Nafas Surgawi.'
+      },
+      {
+        id: 'kKsf4vpp6yQ',
+        url: 'https://youtu.be/kKsf4vpp6yQ',
+        cat: 'webseries',
+        catLabel: 'Web Series & Film',
+        title: 'Hotel Satya Graha Eps 1',
+        desc: 'Episode pertama web series Hotel Satya Graha.'
+      },
+      {
+        id: 'nGQZJ4dJPGs',
+        url: 'https://youtu.be/nGQZJ4dJPGs',
+        cat: 'webseries',
+        catLabel: 'Web Series & Film',
+        title: 'Hotel Satya Graha Eps 2',
+        desc: 'Episode kedua web series Hotel Satya Graha.'
+      },
+      {
+        id: 'Ex424f7Xzf8',
+        url: 'https://youtu.be/Ex424f7Xzf8',
+        cat: 'webseries',
+        catLabel: 'Web Series & Film',
+        title: 'Hotel Satya Graha Eps 3',
+        desc: 'Episode ketiga web series Hotel Satya Graha.'
+      },
+      {
+        id: 'A5K7FOR3Xg4',
+        url: 'https://youtu.be/A5K7FOR3Xg4',
+        cat: 'webseries',
+        catLabel: 'Web Series & Film',
+        title: 'Hotel Satya Graha Eps 4',
+        desc: 'Episode keempat web series Hotel Satya Graha.'
+      },
       {
         id: 'iUFu8w1xNBQ',
         url: 'https://www.youtube.com/live/iUFu8w1xNBQ',
@@ -694,6 +841,166 @@
         catLabel: 'Live Streaming',
         title: 'Resital Piano – Ezra Sebastian Setio (2025)',
         desc: 'Siaran langsung pertunjukan resital piano tunggal Ezra Sebastian Setio dengan audio jernih.'
+      },
+      {
+        id: 'RX5P0C3xKmw',
+        url: 'https://youtu.be/RX5P0C3xKmw',
+        cat: 'iklan',
+        catLabel: 'Iklan & Campaign',
+        title: 'Bioboost - Aman',
+        desc: 'Video iklan komersial produk pupuk hayati Bioboost edisi Aman.'
+      },
+      {
+        id: 'F7qIZtzCn-E',
+        url: 'https://youtube.com/shorts/F7qIZtzCn-E',
+        cat: 'iklan',
+        catLabel: 'Iklan & Campaign',
+        title: 'Bioboost - Kurangi Gulma',
+        desc: 'Video kampanye vertikal pendek Bioboost edisi Kurangi Gulma.'
+      },
+      {
+        id: 'iHGQyRWucgw',
+        url: 'https://youtu.be/iHGQyRWucgw',
+        cat: 'iklan',
+        catLabel: 'Iklan & Campaign',
+        title: 'Drip Sweet - Kopi Sehat',
+        desc: 'Video iklan produk Drip Sweet dengan konsep gaya hidup kopi sehat.'
+      },
+      {
+        id: 'FJpwDLtZUNs',
+        url: 'https://youtu.be/FJpwDLtZUNs',
+        cat: 'iklan',
+        catLabel: 'Iklan & Campaign',
+        title: 'Hepicar - Layanan Aki',
+        desc: 'Video promosi layanan darurat otomotif Hepicar untuk penggantian aki.'
+      },
+      {
+        id: 'LbYHjW1p0AM',
+        url: 'https://youtu.be/LbYHjW1p0AM',
+        cat: 'iklan',
+        catLabel: 'Iklan & Campaign',
+        title: 'Hepicar - Mitra Nasmoco',
+        desc: 'Video kampanye kemitraan layanan Hepicar bersama Nasmoco.'
+      },
+      {
+        id: 'CxfxRzkzT9k',
+        url: 'https://youtu.be/CxfxRzkzT9k',
+        cat: 'iklan',
+        catLabel: 'Iklan & Campaign',
+        title: 'Bakso Mas Bambang - Kumpul Keluarga',
+        desc: 'Iklan komersial Bakso Mas Bambang bertema kehangatan kumpul keluarga.'
+      },
+      {
+        id: '8U4O3fyGc04',
+        url: 'https://youtu.be/8U4O3fyGc04',
+        cat: 'iklan',
+        catLabel: 'Iklan & Campaign',
+        title: 'Bakso Mas Bambang - Lebaran',
+        desc: 'Video iklan tematik edisi Lebaran untuk Bakso Mas Bambang.'
+      },
+      {
+        id: 'oFb4aXE-9G0',
+        url: 'https://youtu.be/oFb4aXE-9G0',
+        cat: 'iklan',
+        catLabel: 'Iklan & Campaign',
+        title: 'Turn Back Golput',
+        desc: 'Video kampanye layanan masyarakat ajakan berpartisipasi aktif dalam pemilu.'
+      },
+      {
+        id: 'el63KtljKkE',
+        url: 'https://youtu.be/el63KtljKkE',
+        cat: 'iklan',
+        catLabel: 'Iklan & Campaign',
+        title: 'Robbani - Kolesterol Meter',
+        desc: 'Video iklan kreatif produk herbal Robbani edisi Kolesterol Meter.'
+      },
+      {
+        id: 'ndyGTBuQmhY',
+        url: 'https://youtu.be/ndyGTBuQmhY',
+        cat: 'iklan',
+        catLabel: 'Iklan & Campaign',
+        title: 'Robbani - Kuda Bikin Kolesterol',
+        desc: 'Iklan komersial dengan pendekatan humor segar untuk produk Robbani.'
+      },
+      {
+        id: 'cT8GMQmoU9g',
+        url: 'https://youtube.com/shorts/cT8GMQmoU9g',
+        cat: 'iklan',
+        catLabel: 'Iklan & Campaign',
+        title: 'Sobo’ Kitchen - Hari Ibu',
+        desc: 'Video kampanye spesial peringatan Hari Ibu dari Sobo’ Kitchen.'
+      },
+      {
+        id: 'nfUix9fQDCU',
+        url: 'https://youtu.be/nfUix9fQDCU',
+        cat: 'iklan',
+        catLabel: 'Iklan & Campaign',
+        title: 'Wasilang - Bos Gak Bisa Duduk',
+        desc: 'Iklan komedi singkat promosi platform/layanan Wasilang.'
+      },
+      {
+        id: 'itSQoNEp7f4',
+        url: 'https://youtu.be/itSQoNEp7f4',
+        cat: 'podcast',
+        catLabel: 'Podcast',
+        title: 'Podcast Out of Stage',
+        desc: 'Produksi bincang santai multi-kamera dengan pencahayaan studio dan tata suara jernih.'
+      },
+      {
+        id: 'g4I_SeS8d-s',
+        url: 'https://youtu.be/g4I_SeS8d-s',
+        cat: 'videoklip',
+        catLabel: 'Video Klip',
+        title: 'ICAL ANANTA - SALAH',
+        desc: 'Produksi video klip musik resmi lagu Salah oleh Ical Ananta.'
+      },
+      {
+        id: 'vn2om1rTBBM',
+        url: 'https://youtu.be/vn2om1rTBBM',
+        cat: 'videoklip',
+        catLabel: 'Video Klip',
+        title: 'DINDA - PDKT',
+        desc: 'Video klip musik ceria untuk single PDKT yang dibawakan oleh Dinda.'
+      },
+      {
+        id: 'TpieTPY3z8c',
+        url: 'https://youtu.be/TpieTPY3z8c',
+        cat: 'videoklip',
+        catLabel: 'Video Klip',
+        title: 'CES JOGJA - MENEMBUS BATAS',
+        desc: 'Video musik penuh energi dari CES Jogja berjudul Menembus Batas.'
+      },
+      {
+        id: 'ip_AEABI3CA',
+        url: 'https://youtu.be/ip_AEABI3CA',
+        cat: 'videoklip',
+        catLabel: 'Video Klip',
+        title: 'NACL - Pesan Bermakna',
+        desc: 'Produksi video klip musik NACL untuk lagu Pesan Bermakna.'
+      },
+      {
+        id: 'ls6eYi6wUvE',
+        url: 'https://youtu.be/ls6eYi6wUvE',
+        cat: 'wedding',
+        catLabel: 'Wedding',
+        title: 'Wedding Anggit & Reyhan',
+        desc: 'Video dokumentasi sinematik hari bahagia pernikahan Anggit & Reyhan.'
+      },
+      {
+        id: '9cJ-sWYtjg0',
+        url: 'https://youtu.be/9cJ-sWYtjg0',
+        cat: 'wedding',
+        catLabel: 'Wedding',
+        title: 'Wedding Imas & Fadly',
+        desc: 'Liputan momen sakral dan resepsi pernikahan Imas & Fadly.'
+      },
+      {
+        id: 'uFFFVdhoxHs',
+        url: 'https://youtu.be/uFFFVdhoxHs',
+        cat: 'wedding',
+        catLabel: 'Wedding',
+        title: 'Wedding Naza & Yaul',
+        desc: 'Dokumentasi video pernikahan penuh kehangatan Naza & Yaul.'
       }
     ];
 
